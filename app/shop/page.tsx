@@ -1,27 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { PageHero, CtaBand, SectionHead, FeatureCards } from "../components/page-parts";
+import { PageHero, CtaBand } from "../components/page-parts";
 import ProductQuickAdd from "../sections/ProductQuickAdd";
+import ShopCollection from "../sections/ShopCollection";
 import { Container } from "../components/ui";
-import { Reveal, Parallax } from "../components/Reveal";
+import { Reveal } from "../components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Shop — HydroSox Waterproof Sock",
+  title: "Shop — HydroSox Waterproof Socks",
   description:
-    "Buy the HydroSox waterproof sock — Porelle® membrane, 3-layer build, in four colourways. £20 a pair, or 2 for £34.99. Free UK & GCC shipping.",
+    "Shop the HydroSox waterproof sock collection — Porelle® membrane, 3-layer build, in every colourway. From £20 a pair. Free UK & GCC shipping.",
 };
-
-const WHY = [
-  { k: "100%", t: "Waterproof", d: "The Porelle® membrane keeps water out — river crossings, downpours, wudu." },
-  { k: "3-layer", t: "Still breathable", d: "Sweat vapour escapes, so feet stay dry from the inside too." },
-  { k: "£5.01", t: "Saved on 2 pairs", d: "The 2-pair bundle is our most popular — a spare pair, ready to go." },
-];
-
-const COLOURS = [
-  { src: "/product/hydrosox-3-3.jpg", label: "Four colourways" },
-  { src: "/product/hydro-socks-2-1.jpg", label: "Out on the trail" },
-  { src: "/product/hydro-socks-5.jpg", label: "Waterproof, proven" },
-];
 
 export default function ShopPage() {
   return (
@@ -30,58 +18,38 @@ export default function ShopPage() {
         eyebrow="Shop"
         title={
           <>
-            One sock.
+            One membrane.
             <br />
-            <span className="text-cobalt">Every condition.</span>
+            <span className="text-cobalt">Every colour.</span>
           </>
         }
-        sub="Waterproof enough for a river crossing, breathable enough for the heat, and valid for wudu. Pick your colour and size below."
+        sub="Waterproof enough for a river crossing, breathable enough for the heat, and valid for wudu. Browse the collection below."
         image="/product/hydrosox-5-1.jpg"
         imageAlt="HydroSox waterproof socks in four colourways"
-        cta="Add to cart"
-        ctaHref="#shop"
+        cta="Shop the collection"
+        ctaHref="#collection"
         secondary={{ label: "See the technology", href: "/technology" }}
       />
 
-      <ProductQuickAdd />
+      <div id="collection" className="scroll-mt-20">
+        <ShopCollection />
+      </div>
 
-      <section className="bg-paper pb-20">
+      {/* Featured product — the buy box the collection cards point to */}
+      <div id="featured" className="scroll-mt-20 bg-paper">
         <Container>
-          <SectionHead
-            eyebrow="Why HydroSox"
-            title="Considered where it counts."
-            sub="One product, engineered without compromise — so it works everywhere you do."
-          />
-          <FeatureCards items={WHY} />
+          <Reveal className="mb-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cobalt">
+              Featured — the Original
+            </p>
+          </Reveal>
         </Container>
-      </section>
-
-      <section className="bg-paper pb-24">
-        <Container>
-          <div className="grid gap-5 sm:grid-cols-3">
-            {COLOURS.map((c, i) => (
-              <Parallax key={c.src} amount={20 + i * 6}>
-                <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl ring-1 ring-line">
-                  <Image
-                    src={c.src}
-                    alt={c.label}
-                    fill
-                    sizes="(max-width: 640px) 90vw, 30vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-graphite">
-                    {c.label}
-                  </span>
-                </div>
-              </Parallax>
-            ))}
-          </div>
-        </Container>
-      </section>
+        <ProductQuickAdd />
+      </div>
 
       <CtaBand
         title="Dry feet are two clicks away."
-        sub="£20 a pair, or 2 for £34.99. Free UK & GCC shipping, secure checkout, or order via WhatsApp."
+        sub="From £20 a pair, or 2 for £34.99. Free UK & GCC shipping, secure checkout, or order via WhatsApp."
         cta="Add to cart — from £20"
       />
     </main>

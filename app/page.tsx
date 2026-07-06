@@ -3,6 +3,8 @@ import SockCutaway from "./sections/SockCutaway";
 import ProofStrip from "./sections/ProofStrip";
 import StackingReasons from "./sections/StackingReasons";
 import ProductQuickAdd from "./sections/ProductQuickAdd";
+import RangeCarousel from "./sections/RangeCarousel";
+import ShopByCategory from "./sections/ShopByCategory";
 import Reviews from "./sections/Reviews";
 import Impact from "./sections/Impact";
 import LeadCapture from "./sections/LeadCapture";
@@ -52,6 +54,8 @@ export default function Home() {
       <ProofStrip />
       <StackingReasons />
       <ProductQuickAdd />
+      <RangeCarousel />
+      <ShopByCategory />
       <Reviews />
       <Impact />
       <LeadCapture />
